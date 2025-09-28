@@ -1,0 +1,346 @@
+body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+    background-image: url("../imgs/rest-hero.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed; 
+    min-height: 100vh;
+}
+
+header {
+    box-shadow: 0px 10px 30px -9px rgba(0,0,0,0.66);
+    height: 12vh;
+    background: #244E41;
+    background: -moz-linear-gradient(-45deg, #244E41 0%, #5D7DA4 81%, #C58FAA 100%);
+    background: -webkit-linear-gradient(-45deg, #244E41 0%, #5D7DA4 81%, #C58FAA 100%);
+    background: linear-gradient(135deg, #244E41 0%, #5D7DA4 81%, #C58FAA 100%);
+    position: relative;
+    z-index: 100;
+}
+
+.navs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding-top: 5px;
+}
+
+#btn {
+    background-color: #2A7B9B;
+    color: whitesmoke;
+    font-size: 1rem;
+    outline: none;
+    border: none;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    margin: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#btn:hover{
+    background-color: #3c8dad;
+}
+
+#content {
+    min-height: calc(100vh - 12vh); /* Minimum height minus header */
+    padding: 40px 20px;
+    /* Add semi-transparent overlay for better readability */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(2px);
+}
+
+.title {
+    margin: 0;
+    color: wheat;
+    text-shadow: 0px 3px 3px rgba(255,255,255,0.5), 4px 3px 7px #4F3D6E;
+    padding-top: 35px;
+}
+
+.contentContainer {
+    width: 50vw;
+    margin-left: 430px;
+    margin-top: 90px;
+    color: wheat;
+    text-shadow: 0px 3px 3px rgba(255,255,255,0.5), 4px 3px 7px #4F3D6E;
+    font-size: 1.6rem;
+}
+
+.aboutTitle {
+    margin: 0;
+    color: wheat;
+    text-shadow: 0px 3px 3px rgba(255,255,255,0.5), 4px 3px 7px #4F3D6E;
+    padding-top: 35px;
+}
+
+.aboutContentDesc {
+    width: 50vw;
+    margin-left: 430px;
+    margin-top: 90px;
+    color: wheat;
+    text-shadow: 0px 3px 3px rgba(255,255,255,0.5), 4px 3px 7px #4F3D6E;
+    font-size: 1.6rem;
+}
+
+#content {
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 0.8s ease-in;
+}
+
+/* Menu Title */
+.menuTitle {
+    text-align: center;
+    font-size: 3.5rem;
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 50px;
+    text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+    letter-spacing: 2px;
+    position: relative;
+    animation: slideDown 0.6s ease-out;
+}
+
+.menuTitle::after {
+    content: '';
+    display: block;
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    margin: 20px auto 0;
+    border-radius: 2px;
+}
+
+/* Cards Container */
+#cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    padding: 20px;
+}
+
+/* Individual Card */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .img {
+    transform: scale(1.1);
+}
+
+.foodName {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #2d3436;
+    padding: 20px 25px 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+}
+
+.foodDesc {
+    padding: 0 25px 15px;
+    color: #636e72;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #27ae60;
+    padding: 15px 25px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to right, rgba(39, 174, 96, 0.05), transparent);
+}
+
+.price::after {
+    content: '🛒 Order Now';
+    font-size: 0.9rem;
+    background: #244E41;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: normal;
+}
+
+.card:hover .price::after {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.details {
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #f5f7fa, #e9ecef);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+}
+
+.details::before {
+    content: '⭐⭐⭐⭐⭐';
+    font-size: 1rem;
+}
+
+.details::after {
+    content: '🕐 15-20 min';
+    font-size: 0.9rem;
+    color: #636e72;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .menuTitle {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+    }
+
+    #cards {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 25px;
+    }
+
+    .card {
+        margin: 0 auto;
+        max-width: 400px;
+    }
+
+    .img {
+        height: 200px;
+    }
+
+    .foodName {
+        font-size: 1.4rem;
+    }
+
+    .price {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .menuTitle {
+        font-size: 2rem;
+    }
+
+    .price::after {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+}
+
+.card.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.card:first-child::after {
+    content: 'Chef\'s Special';
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: #e74c3c;
+    color: white;
+    padding: 5px 40px;
+    transform: rotate(45deg);
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
